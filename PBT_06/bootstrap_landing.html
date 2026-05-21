@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Landing Page | Bootstrap 5</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 400px;
+        }
+
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .sale-badge {
+            top: 10px;
+            right: 10px;
+        }
+
+        footer {
+            background-color: #1a1a2e;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="bi bi-bag-heart"></i> ShopZone
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+
+                <form class="d-flex me-3" role="search">
+                    <div class="input-group">
+                        <input class="form-control form-control-sm" type="search" placeholder="Search...">
+                        <button class="btn btn-sm btn-outline-primary" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <a href="#" class="btn btn-outline-primary position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-cart"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <div class="hero-bg d-flex align-items-center">
+                    <div class="container text-center text-white">
+                        <h1 class="display-4 fw-bold">Summer Sale 2024</h1>
+                        <p class="lead">Up to 50% off on selected items</p>
+                        <button class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#productModal1">
+                            Shop Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-bg d-flex align-items-center" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="container text-center text-white">
+                        <h1 class="display-4 fw-bold">New Arrivals</h1>
+                        <p class="lead">Latest fashion trends 2024</p>
+                        <button class="btn btn-light btn-lg">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-bg d-flex align-items-center" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="container text-center text-white">
+                        <h1 class="display-4 fw-bold">Free Shipping</h1>
+                        <p class="lead">On orders over $50</p>
+                        <button class="btn btn-light btn-lg">Learn More</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <div class="container py-5">
+        <h2 class="text-center mb-5 fw-bold">Featured Products</h2>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm position-relative">
+                    <span class="badge bg-danger position-absolute sale-badge">-30%</span>
+
+                    <img src="https://picsum.photos/id/20/400/300" class="card-img-top product-img" alt="Product">
+
+                    <div class="card-body">
+                        <h5 class="card-title">Premium Jacket</h5>
+
+                        <p class="card-text text-muted">
+                            High quality winter jacket, waterproof and windproof.
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="text-decoration-line-through text-muted">$199</span>
+                                <span class="text-danger fw-bold ms-2">$139</span>
+                            </div>
+
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#productModal1">
+                                Xem nhanh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm position-relative">
+                    <span class="badge bg-danger position-absolute sale-badge">-20%</span>
+
+                    <img src="https://picsum.photos/id/26/400/300" class="card-img-top product-img" alt="Product">
+
+                    <div class="card-body">
+                        <h5 class="card-title">Sneakers Ultra</h5>
+
+                        <p class="card-text text-muted">
+                            Comfortable running shoes with breathable mesh.
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="text-decoration-line-through text-muted">$89</span>
+                                <span class="text-danger fw-bold ms-2">$71</span>
+                            </div>
+
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#productModal2">
+                                Xem nhanh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm position-relative">
+                    <span class="badge bg-danger position-absolute sale-badge">-50%</span>
+
+                    <img src="https://picsum.photos/id/29/400/300" class="card-img-top product-img" alt="Product">
+
+                    <div class="card-body">
+                        <h5 class="card-title">Designer Watch</h5>
+
+                        <p class="card-text text-muted">
+                            Elegant stainless steel watch with leather strap.
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="text-decoration-line-through text-muted">$299</span>
+                                <span class="text-danger fw-bold ms-2">$149</span>
+                            </div>
+
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#productModal3">
+                                Xem nhanh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm position-relative">
+                    <span class="badge bg-danger position-absolute sale-badge">-15%</span>
+
+                    <img src="https://picsum.photos/id/36/400/300" class="card-img-top product-img" alt="Product">
+
+                    <div class="card-body">
+                        <h5 class="card-title">Backpack Pro</h5>
+
+                        <p class="card-text text-muted">
+                            Laptop backpack with USB charging port.
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="text-decoration-line-through text-muted">$79</span>
+                                <span class="text-danger fw-bold ms-2">$67</span>
+                            </div>
+
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#productModal4">
+                                Xem nhanh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="productModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Premium Jacket - Chi tiết sản phẩm</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <img src="https://picsum.photos/id/20/500/400" class="img-fluid rounded" alt="Product">
+                        </div>
+
+                        <div class="col-md-6">
+                            <h3>Premium Winter Jacket</h3>
+
+                            <p class="text-muted">SKU: JK-001</p>
+
+                            <div class="mb-3">
+                                <span class="text-decoration-line-through text-muted">$199</span>
+                                <span class="text-danger fs-3 fw-bold ms-2">$139</span>
+                            </div>
+
+                            <p><strong>Features:</strong></p>
+
+                            <ul>
+                                <li>Waterproof material</li>
+                                <li>Removable hood</li>
+                                <li>Multiple pockets</li>
+                                <li>Available in S/M/L/XL</li>
+                            </ul>
+
+                            <div class="mb-3">
+                                <label class="form-label">Size:</label>
+
+                                <select class="form-select w-50">
+                                    <option>S</option>
+                                    <option>M</option>
+                                    <option>L</option>
+                                    <option>XL</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Quantity:</label>
+
+                                <input type="number" class="form-control w-50" value="1" min="1">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                    <button type="button" class="btn btn-primary">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="productModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Sneakers Ultra - Chi tiết sản phẩm</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Chi tiết Sneakers Ultra...</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="productModal3" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Designer Watch - Chi tiết sản phẩm</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Chi tiết Designer Watch...</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="productModal4" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Backpack Pro - Chi tiết sản phẩm</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Chi tiết Backpack Pro...</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Your Cart (3 items)</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="list-group">
+                        <div class="list-group-item d-flex justify-content-between">
+                            <span>Premium Jacket</span>
+                            <span>$139</span>
+                        </div>
+
+                        <div class="list-group-item d-flex justify-content-between">
+                            <span>Sneakers Ultra</span>
+                            <span>$71</span>
+                        </div>
+
+                        <div class="list-group-item d-flex justify-content-between">
+                            <span>Designer Watch</span>
+                            <span>$149</span>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Total:</span>
+                        <span>$359</span>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-primary w-100">
+                        Checkout
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-white pt-5 pb-4 mt-5">
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-3 mb-4">
+                    <h5>
+                        <i class="bi bi-bag-heart"></i> ShopZone
+                    </h5>
+
+                    <p class="text-white-50">
+                        Your favorite online shopping destination.
+                    </p>
+
+                    <div>
+                        <a href="#" class="text-white me-2">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+
+                        <a href="#" class="text-white me-2">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+
+                        <a href="#" class="text-white me-2">
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <h6>Quick Links</h6>
+
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Contact</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <h6>Categories</h6>
+
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Men</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Women</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Accessories</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <h6>Newsletter</h6>
+
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="bg-white-50">
+
+            <div class="text-center text-white-50">
+                <small>&copy; 2024 ShopZone. All rights reserved.</small>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
