@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Shortcuts | Accessibility App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main App Container -->
+    <div class="app-container">
+        <header class="app-header">
+            <h1>⌨️ Keyboard Shortcuts Gallery</h1>
+            <p class="subtitle">Use keyboard to navigate | Press <kbd>Ctrl</kbd> + <kbd>K</kbd> for commands</p>
+            <div class="keyboard-hint">
+                <span>← →</span> Navigate | 
+                <span>1-9</span> Jump to image | 
+                <span>Space</span> Play/Pause | 
+                <span>Esc</span> Close modal
+            </div>
+        </header>
+
+        <!-- Gallery Section -->
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <h2>🖼️ Image Gallery</h2>
+                <div class="gallery-controls">
+                    <button id="prevBtn" class="control-btn" aria-label="Previous image">← Previous</button>
+                    <span id="imageCounter" class="image-counter">1 / 20</span>
+                    <button id="nextBtn" class="control-btn" aria-label="Next image">Next →</button>
+                    <button id="playPauseBtn" class="control-btn play-btn" aria-label="Play/Pause slideshow">▶ Play</button>
+                </div>
+            </div>
+            
+            <div class="gallery-view">
+                <div class="image-container" id="imageContainer">
+                    <img id="galleryImage" class="gallery-image" src="" alt="Gallery image">
+                </div>
+                <div class="image-caption" id="imageCaption"></div>
+            </div>
+            
+            <div class="thumbnail-container" id="thumbnailContainer" role="list" aria-label="Image thumbnails"></div>
+        </div>
+
+        <!-- Command Palette (Ctrl+K) -->
+        <div id="commandPalette" class="command-palette" style="display: none;" role="dialog" aria-label="Command palette">
+            <div class="command-overlay"></div>
+            <div class="command-container">
+                <div class="command-header">
+                    <input type="text" id="commandInput" class="command-input" placeholder="Type a command..." autocomplete="off">
+                    <span class="command-shortcut">⌘K</span>
+                </div>
+                <div class="command-list" id="commandList">
+                    <div class="command-item" data-command="prev">
+                        <span class="command-icon">←</span>
+                        <div class="command-info">
+                            <div class="command-name">Previous Image</div>
+                            <div class="command-desc">Go to previous image in gallery</div>
+                        </div>
+                        <span class="command-key">←</span>
+                    </div>
+                    <div class="command-item" data-command="next">
+                        <span class="command-icon">→</span>
+                        <div class="command-info">
+                            <div class="command-name">Next Image</div>
+                            <div class="command-desc">Go to next image in gallery</div>
+                        </div>
+                        <span class="command-key">→</span>
+                    </div>
+                    <div class="command-item" data-command="play">
+                        <span class="command-icon">▶</span>
+                        <div class="command-info">
+                            <div class="command-name">Play/Pause Slideshow</div>
+                            <div class="command-desc">Start or stop automatic slideshow</div>
+                        </div>
+                        <span class="command-key">Space</span>
+                    </div>
+                    <div class="command-item" data-command="first">
+                        <span class="command-icon">⏮</span>
+                        <div class="command-info">
+                            <div class="command-name">First Image</div>
+                            <div class="command-desc">Go to first image</div>
+                        </div>
+                        <span class="command-key">1</span>
+                    </div>
+                    <div class="command-item" data-command="last">
+                        <span class="command-icon">⏭</span>
+                        <div class="command-info">
+                            <div class="command-name">Last Image</div>
+                            <div class="command-desc">Go to last image</div>
+                        </div>
+                        <span class="command-key">9</span>
+                    </div>
+                    <div class="command-item" data-command="modal">
+                        <span class="command-icon">🖼️</span>
+                        <div class="command-info">
+                            <div class="command-name">Open Modal</div>
+                            <div class="command-desc">Open current image in modal</div>
+                        </div>
+                        <span class="command-key">Enter</span>
+                    </div>
+                    <div class="command-item" data-command="close">
+                        <span class="command-icon">✖</span>
+                        <div class="command-info">
+                            <div class="command-name">Close</div>
+                            <div class="command-desc">Close command palette</div>
+                        </div>
+                        <span class="command-key">Esc</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Modal (Full Screen) -->
+        <div id="imageModal" class="image-modal" style="display: none;" role="dialog" aria-label="Full screen image view">
+            <div class="modal-overlay"></div>
+            <div class="modal-container">
+                <button class="modal-close" id="modalClose" aria-label="Close modal">✖</button>
+                <img id="modalImage" class="modal-image" src="" alt="Full size image">
+                <button class="modal-nav modal-prev" id="modalPrev" aria-label="Previous image">←</button>
+                <button class="modal-nav modal-next" id="modalNext" aria-label="Next image">→</button>
+                <div class="modal-caption" id="modalCaption"></div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast" style="display: none;"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
