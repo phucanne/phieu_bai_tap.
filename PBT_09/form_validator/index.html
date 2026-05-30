@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validator | Real-time Validation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="form-header">
+                <h1>📝 Registration Form</h1>
+                <p>Please fill in all fields correctly</p>
+            </div>
+
+            <form id="registerForm" novalidate>
+                <!-- Full Name -->
+                <div class="form-group" data-field="name">
+                    <label for="fullName">
+                        <span class="label-icon">👤</span>
+                        Full Name
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="off">
+                        <span class="validation-icon"></span>
+                    </div>
+                    <div class="error-message"></div>
+                    <div class="hint">2-50 characters, letters and spaces only</div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group" data-field="email">
+                    <label for="email">
+                        <span class="label-icon">📧</span>
+                        Email Address
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" name="email" placeholder="example@domain.com" autocomplete="off">
+                        <span class="validation-icon"></span>
+                    </div>
+                    <div class="error-message"></div>
+                    <div class="hint">Valid email format: name@domain.com</div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group" data-field="password">
+                    <label for="password">
+                        <span class="label-icon">🔒</span>
+                        Password
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" name="password" placeholder="Create a strong password">
+                        <span class="validation-icon"></span>
+                        <button type="button" class="toggle-password" data-target="password">👁️</button>
+                    </div>
+                    <div class="error-message"></div>
+                    
+                    <!-- Password Strength Meter -->
+                    <div class="strength-meter">
+                        <div class="strength-bar">
+                            <div class="strength-level" id="strengthLevel"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText">Enter password</div>
+                        <div class="strength-requirements">
+                            <ul>
+                                <li id="req-length">✓ At least 8 characters</li>
+                                <li id="req-lowercase">✓ Lowercase letter (a-z)</li>
+                                <li id="req-uppercase">✓ Uppercase letter (A-Z)</li>
+                                <li id="req-number">✓ Number (0-9)</li>
+                                <li id="req-special">✓ Special character (!@#$%^&*)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group" data-field="confirmPassword">
+                    <label for="confirmPassword">
+                        <span class="label-icon">✓</span>
+                        Confirm Password
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password">
+                        <span class="validation-icon"></span>
+                        <button type="button" class="toggle-password" data-target="confirmPassword">👁️</button>
+                    </div>
+                    <div class="error-message"></div>
+                    <div class="hint">Must match your password</div>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="form-group" data-field="phone">
+                    <label for="phone">
+                        <span class="label-icon">📞</span>
+                        Phone Number
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="tel" id="phone" name="phone" placeholder="0901-234-567" autocomplete="off">
+                        <span class="validation-icon"></span>
+                    </div>
+                    <div class="error-message"></div>
+                    <div class="hint">10 digits, format: 0901-234-567</div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="submit-btn" disabled>
+                    <span class="btn-text">Register Account</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="success-icon">✓</div>
+                <h2>Registration Successful!</h2>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+            <button class="modal-close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
