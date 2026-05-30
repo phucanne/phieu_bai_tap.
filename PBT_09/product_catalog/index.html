@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog | Interactive DOM Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header with Cart Badge & Dark Mode Toggle -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🛍️ Product Catalog</h1>
+                    <span class="tagline">Discover amazing products</span>
+                </div>
+                <div class="header-actions">
+                    <button id="darkModeToggle" class="dark-mode-btn" aria-label="Toggle dark mode">
+                        🌙
+                    </button>
+                    <div class="cart-icon">
+                        🛒
+                        <span id="cartBadge" class="cart-badge">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Search & Filters Bar -->
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Search products..." autocomplete="off">
+                </div>
+                
+                <div class="filter-group">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="phone">📱 Phones</button>
+                    <button class="category-btn" data-category="laptop">💻 Laptops</button>
+                    <button class="category-btn" data-category="audio">🎧 Audio</button>
+                    <button class="category-btn" data-category="accessory">⌚ Accessories</button>
+                </div>
+                
+                <div class="sort-group">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect">
+                        <option value="default">Default</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A to Z</option>
+                        <option value="name-desc">Name: Z to A</option>
+                        <option value="rating-desc">Rating: Highest First</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div id="productsGrid" class="products-grid"></div>
+        </div>
+    </main>
+
+    <!-- Modal for Product Details -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
