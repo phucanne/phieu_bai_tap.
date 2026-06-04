@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Scroll Gallery - Thư viện ảnh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📸 Infinite Scroll Gallery</h1>
+            <p>Khám phá bộ sưu tập ảnh đẹp | Cuộn xuống để tải thêm</p>
+        </header>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator hidden">
+            <div class="spinner"></div>
+            <p>Đang tải thêm ảnh...</p>
+        </div>
+
+        <!-- Load Trigger (cho IntersectionObserver) -->
+        <div id="loadTrigger" class="load-trigger"></div>
+
+        <!-- End of Content -->
+        <div id="endMessage" class="end-message hidden">
+            <p>✨ Bạn đã xem hết ảnh! ✨</p>
+        </div>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="lightbox hidden">
+            <div class="lightbox-content">
+                <button class="lightbox-close" id="closeLightbox">&times;</button>
+                <button class="lightbox-prev" id="prevImage">❮</button>
+                <img id="lightboxImage" src="" alt="Lightbox image">
+                <button class="lightbox-next" id="nextImage">❯</button>
+                <div class="lightbox-caption" id="lightboxCaption"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

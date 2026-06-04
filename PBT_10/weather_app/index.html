@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Dự báo thời tiết</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="weather-app">
+            <!-- Header -->
+            <div class="header">
+                <h1>🌤️ Weather App</h1>
+                <p>Tra cứu thời tiết toàn cầu</p>
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Nhập tên thành phố (VD: Hanoi, London, Tokyo)"
+                    autocomplete="off"
+                >
+                <button id="searchBtn">
+                    🔍 Tìm kiếm
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="state-container hidden">
+                <div class="spinner"></div>
+                <p class="loading-text">Đang tải dữ liệu thời tiết...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="state-container hidden">
+                <div class="error-icon">⚠️</div>
+                <p class="error-text" id="errorText"></p>
+                <button class="retry-btn" onclick="weatherApp.handleSearch()">Thử lại</button>
+            </div>
+
+            <!-- Success State -->
+            <div id="successState" class="weather-info hidden">
+                <div class="weather-card">
+                    <h2 id="cityName"></h2>
+                    <div class="weather-main">
+                        <img id="weatherIcon" class="weather-icon" alt="Weather icon">
+                        <div class="temperature" id="temperature"></div>
+                        <div class="description" id="description"></div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail">
+                            <span class="detail-label">💧 Độ ẩm</span>
+                            <span class="detail-value" id="humidity"></span>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-label">💨 Gió</span>
+                            <span class="detail-value" id="windSpeed"></span>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-label">🌡️ Cảm giác như</span>
+                            <span class="detail-value" id="feelsLike"></span>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-label">👁️ Tầm nhìn</span>
+                            <span class="detail-value" id="visibility"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search History -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>📜 Lịch sử tìm kiếm</h3>
+                    <button id="clearHistoryBtn" class="clear-history-btn">Xóa tất cả</button>
+                </div>
+                <div id="historyList" class="history-list">
+                    <p class="empty-history">Chưa có lịch sử tìm kiếm</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Tổng hợp dữ liệu từ nhiều API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>📊 Multi-API Dashboard</h1>
+                <p>Tổng hợp dữ liệu từ nhiều nguồn API khác nhau</p>
+            </div>
+            <div class="header-actions">
+                <div class="load-time" id="loadTime">
+                    ⏱️ Chưa tải dữ liệu
+                </div>
+                <button id="refreshBtn" class="refresh-btn">
+                    🔄 Refresh All
+                </button>
+            </div>
+        </header>
+
+        <!-- Global Loading Overlay -->
+        <div id="globalLoading" class="global-loading hidden">
+            <div class="loading-content">
+                <div class="spinner-large"></div>
+                <p>Đang tải dữ liệu từ các API...</p>
+                <p class="loading-progress" id="loadingProgress">Đang kết nối...</p>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid" id="dashboardGrid">
+            <!-- Widgets sẽ được tạo động bằng JavaScript -->
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Dữ liệu được tổng hợp từ: JSONPlaceholder | Open-Meteo | Random User API</p>
+            <p>Cập nhật theo thời gian thực | Promise.allSettled()</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Directory - Quản lý người dùng</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>👥 User Directory</h1>
+            <p>Quản lý thông tin người dùng</p>
+        </header>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="🔍 Tìm kiếm theo tên hoặc email..."
+                    autocomplete="off"
+                >
+            </div>
+            <button id="addUserBtn" class="btn-primary">
+                ➕ Thêm người dùng
+            </button>
+        </div>
+
+        <!-- Loading Skeleton -->
+        <div id="skeletonLoader" class="skeleton-loader">
+            <div class="skeleton-card">
+                <div class="skeleton-title"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-actions"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-title"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-actions"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-title"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-actions"></div>
+            </div>
+        </div>
+
+        <!-- Users Container -->
+        <div id="usersContainer" class="users-container"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon">📭</div>
+            <h3>Không tìm thấy người dùng</h3>
+            <p>Thử tìm kiếm với từ khóa khác hoặc thêm người dùng mới</p>
+            <button class="btn-primary" onclick="document.getElementById('addUserBtn').click()">
+                ➕ Thêm người dùng
+            </button>
+        </div>
+
+        <!-- Modal Form -->
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Thêm người dùng mới</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <form id="userForm">
+                    <div class="form-group">
+                        <label for="userName">Họ và tên *</label>
+                        <input 
+                            type="text" 
+                            id="userName" 
+                            required 
+                            placeholder="VD: Nguyễn Văn A"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email *</label>
+                        <input 
+                            type="email" 
+                            id="userEmail" 
+                            required 
+                            placeholder="VD: example@email.com"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="userPhone">Số điện thoại</label>
+                        <input 
+                            type="tel" 
+                            id="userPhone" 
+                            placeholder="VD: 0123456789"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="userWebsite">Website</label>
+                        <input 
+                            type="text" 
+                            id="userWebsite" 
+                            placeholder="VD: www.example.com"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="userCompany">Công ty</label>
+                        <input 
+                            type="text" 
+                            id="userCompany" 
+                            placeholder="VD: Công ty ABC"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="userAddress">Địa chỉ</label>
+                        <textarea 
+                            id="userAddress" 
+                            rows="2" 
+                            placeholder="VD: 123 Đường ABC, Quận 1, TP.HCM"
+                        ></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelBtn">Hủy</button>
+                        <button type="submit" class="btn-primary">Lưu lại</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
